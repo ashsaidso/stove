@@ -1,7 +1,8 @@
 <p align="center"><img src="assets/icon.png" width="128" alt="Stove icon"></p>
 
 <h1 align="center">Stove</h1>
-<p align="center"><b>Every Claude session, one click away.</b><br>A tiny Mac menu bar app for people running a lot of Claude Code sessions at once.</p>
+<p align="center"><b>A Mac menu bar app that shows all your Claude Code sessions in one place.</b><br>
+See what's running, what needs you, and jump to any session in one click.</p>
 
 <p align="center"><a href="https://github.com/ashsaidso/stove/releases/latest"><b>⬇︎ Download Stove for Mac</b></a></p>
 
