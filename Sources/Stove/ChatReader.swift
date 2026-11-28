@@ -122,7 +122,11 @@ final class ChatReader {
             let millis = (d["lastActivityAt"] as? Double) ?? (d["createdAt"] as? Double) ?? 0
             var transcript: URL?
             if let cwd = d["cwd"] as? String, let cliID = d["cliSessionId"] as? String {
-                transcript = transcriptsDir.appending(path: Self.folderName(cwd)).appending(path: "\(cliID).jsonl")
+                // A chat opened through a folder alias keeps its transcript under the real folder's name.
+                let real = (d["folderPlace"] as? [String: Any])?["realPath"] as? String
+                let folders = [cwd, real, URL(fileURLWithPath: cwd).resolvingSymlinksInPath().path].compactMap { $0 }
+                let candidates = folders.map { transcriptsDir.appending(path: Self.folderName($0)).appending(path: "\(cliID).jsonl") }
+                transcript = candidates.first { fm.fileExists(atPath: $0.path) } ?? candidates[0]
             }
             let r = Record(
                 id: id,
